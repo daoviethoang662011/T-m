@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Login</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:black;
+    font-family:Arial;
+    color:white;
+}
+
+.box{
+    text-align:center;
+    background:rgba(255,77,166,0.1);
+    padding:40px;
+    border-radius:20px;
+    box-shadow:0 0 30px #ff4da6;
+}
+
+input{
+    padding:10px;
+    font-size:18px;
+    border:none;
+    border-radius:10px;
+    margin-top:10px;
+    text-align:center;
+}
+
+button{
+    margin-top:15px;
+    padding:10px 20px;
+    background:#ff4da6;
+    border:none;
+    border-radius:20px;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    box-shadow:0 0 15px #ff4da6;
+}
+
+#error{
+    margin-top:10px;
+    color:red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>💖 Nhập Mật Khẩu 💖</h2>
+    <input type="password" id="password" placeholder="Nhập mật khẩu">
+    <br>
+    <button onclick="checkPassword()">Vào</button>
+    <div id="error"></div>
+</div>
+
+<script>
+
+function checkPassword(){
+    const pass = document.getElementById("password").value;
+
+    if(pass === "100107"){
+        window.location.href = "tom.html"; 
+        // đổi thành tên file trang chính nếu khác
+    }else{
+        document.getElementById("error").innerText = "Sai mật khẩu rồi ❤️";
+    }
+}
+
+</script>
+
+</body>
+</html>

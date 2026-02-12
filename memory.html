@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kỷ Niệm Hoàng ❤️ Linh</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background:black;
+    font-family:Arial;
+    color:white;
+}
+
+/* Nút quay lại */
+#backBtn{
+    position:absolute;
+    top:20px;
+    left:20px;
+    padding:10px 20px;
+    background:#ff4da6;
+    border:none;
+    border-radius:20px;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 15px #ff4da6;
+    z-index:999;
+}
+
+/* Nút mở thư */
+#openLetter{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    padding:10px 20px;
+    background:#ff4da6;
+    border:none;
+    border-radius:20px;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 15px #ff4da6;
+    z-index:999;
+}
+
+/* Ảnh + video */
+.fall{
+    position:absolute;
+    border-radius:15px;
+    box-shadow:0 0 20px pink;
+    pointer-events:none;
+}
+
+img.fall{
+    width:120px;
+}
+
+video.fall{
+    width:100px;
+}
+
+.textFall{
+    position:absolute;
+    font-size:22px;
+    color:#ff66aa;
+    text-shadow:0 0 15px pink;
+    pointer-events:none;
+}
+
+/* Hộp thư */
+#letterBox{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:2000;
+}
+
+.letterContent{
+    background:white;
+    color:black;
+    padding:30px;
+    border-radius:15px;
+    width:350px;
+    text-align:center;
+    position:relative;
+    animation:fadeIn 0.4s ease;
+}
+
+#closeLetter{
+    position:absolute;
+    top:10px;
+    right:15px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+@keyframes fadeIn{
+    from{transform:scale(0.7); opacity:0;}
+    to{transform:scale(1); opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<button id="backBtn" onclick="goBack()">⬅ Quay lại</button>
+<button id="openLetter">💌 Mở Thư</button>
+
+<!-- HỘP THƯ -->
+<div id="letterBox">
+    <div class="letterContent">
+        <span id="closeLetter">✖</span>
+        <h2>Gửi em ❤️</h2>
+        <p>
+           [14/02/2026]
+          Gửi đến em.. 💖<br><br>
+           “Chúc em một ngày lễ ấm áp, ngập tràn niềm vui và hạnh phúc cùng những kỉ niệm đẹp bên anh.
+
+Cũng cảm ơn vì chúng ta đã gặp được nhau.
+Vì yêu mà đến, vì thương mà ở lại, vì hiểu nhau mà nhường nhịn nhau và trân trọng nhau đến hiện tại.
+
+Mong cho chúng ta sẽ luôn thấu hiểu, vui vẻ và hạnh phúc mãi bên nhau như vậy để cùng nhau đón thật nhiều mùa Valentine hơn nữa em nhé..
+
+Chúc cho những điều tốt đẹp nhất sẽ đến với chúng ta..”.<br><br>
+      Cảm ơn em đã xuất hiện trong cuộc đời anh như một điều dịu dàng nhất.Cảm ơn em đã xuất hiện trong cuộc đời anh như một điều dịu dàng nhất, cảm ơn em vì đã chịu đựng một người hơi trẻ con như anh 🌸<br><br>
+            Yêu em ! ❤️
+        </p>
+    </div>
+</div>
+
+<script>
+
+// ===== DANH SÁCH ẢNH =====
+const photos = [
+"aanh23.jpg","nh13.jpg","anh2.jpg","anh3.jpg","anh4.jpg",
+"anh5.jpg","anh6.jpg","anh7.jpg","anh8.jpg","anh9.jpg",
+"anh10.jpg","anh11.jpg","anh12.jpg","anh13.jpg","anh14.jpg",
+"anh15.jpg","anh16.jpg","anh17.jpg","anh18.jpg","anh19.jpg",
+"anh20.jpg","anh21.jpg","anh22.jpg","anh23.jpg","anh24.jpg",
+"anh25.jpg"
+];
+
+// ===== VIDEO =====
+const videos = [
+"vd26.mp4","vd27.mp4","vd28.mp4",
+"vd29.mp4","vd30.mp4","vd31.mp4","vd32.mp4"
+];
+
+function goBack(){
+    window.location.href = "tom.html"; 
+}
+
+function randomLeft(maxWidth){
+    return Math.random() * (window.innerWidth - maxWidth);
+}
+
+function createFallingItem(){
+
+    const rand = Math.random();
+    let element;
+    let width = 150;
+
+    if(rand < 0.3 && videos.length > 0){
+
+        element = document.createElement("video");
+        element.src = videos[Math.floor(Math.random()*videos.length)];
+        element.autoplay = true;
+        element.muted = true;
+        element.loop = true;
+        element.className = "fall";
+        width = 120;
+
+    }
+    else if(rand < 0.7){
+
+        element = document.createElement("img");
+        element.src = photos[Math.floor(Math.random()*photos.length)];
+        element.className = "fall";
+        width = 120;
+    }
+    else{
+
+        element = document.createElement("div");
+        element.className = "textFall";
+        element.innerHTML = "💖 Hoàng ❤️ Linh 💖";
+        width = 200;
+    }
+
+    element.style.left = randomLeft(width) + "px";
+    element.style.top = "-200px";
+
+    document.body.appendChild(element);
+
+    let speed = 0.8 + Math.random()*1;
+
+    let fall = setInterval(()=>{
+        element.style.top = (element.offsetTop + speed) + "px";
+
+        if(element.offsetTop > window.innerHeight){
+            element.remove();
+            clearInterval(fall);
+        }
+
+    },16);
+}
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+    heart.innerHTML = "💖";
+    heart.style.position = "absolute";
+    heart.style.fontSize = (20 + Math.random()*30) + "px";
+
+    heart.style.left = randomLeft(40) + "px";
+    heart.style.top = "-40px";
+
+    document.body.appendChild(heart);
+
+    let speed = 1 + Math.random()*1.5;
+
+    let fall = setInterval(()=>{
+        heart.style.top = (heart.offsetTop + speed) + "px";
+
+        if(heart.offsetTop > window.innerHeight){
+            heart.remove();
+            clearInterval(fall);
+        }
+
+    },16);
+}
+
+setInterval(createFallingItem, 600);
+setInterval(createHeart, 250);
+
+// ===== HỘP THƯ =====
+const openBtn = document.getElementById("openLetter");
+const letterBox = document.getElementById("letterBox");
+const closeBtn = document.getElementById("closeLetter");
+
+openBtn.onclick = function(){
+    letterBox.style.display = "flex";
+};
+
+closeBtn.onclick = function(){
+    letterBox.style.display = "none";
+};
+
+</script>
+
+<audio id="bgMusic" loop autoplay>
+    <source src="./một đời.mp3" type="audio/mpeg">
+</audio>
+
+</body>
+</html>
